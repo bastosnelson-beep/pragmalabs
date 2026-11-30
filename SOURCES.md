@@ -40,7 +40,8 @@
 | Newsletter (inscription) | Pied de page (`data-endpoint`) → webhook n8n `pragma4-newsletter` → Supabase `newsletter_subscribers` | 2026-11-30 | Double opt-in, voir README |
 | Newsletter (confirmation) | Pages de confirmation → webhook n8n `pragma4-newsletter-confirm` | 2026-11-30 | Confirmation au clic, jamais à l'ouverture du lien |
 | Nettoyage newsletter | Workflow n8n « Pragma4 - Newsletter nettoyage quotidien » | 2026-11-30 | Supprime les non confirmés après 7 jours |
-| Cockpit de suivi de projet | `https://cockpit.pragma4.com` (lien « Espace projets » de la navbar, FR / EN / PT) | 2026-11-30 | Même charte que le site et la formation, à l'identique. Prévu : HTML + modèle Excel trilingue, un sous-domaine par client, 3 groupes d'accès. Code source : voir Questions ouvertes |
+| Cockpit de suivi de projet | `https://cockpit.pragma4.com` (lien « Espace projets » de la navbar, FR / EN / PT) | 2026-11-30 | Même charte que le site et la formation, à l'identique. Prévu : HTML + modèle Excel trilingue, un sous-domaine par client, 3 groupes d'accès |
+| Cockpit : code source | GitHub `bastosnelson-beep/PRAGMA4_Outil_Offre` (dépôt séparé, privé) | 2026-11-30 | Indiqué par Nelson. Pas encore accessible à Claude : accès GitHub limité à `pragmalabs` |
 | Prise de rendez-vous | Cal.com : événements 15 min et 30 min (compte `pragma4-contact-…`) | 2026-11-30 | |
 | Mesure d'audience | `TRACK_URL` dans `assets/script.js` | 2026-11-30 | Vide pour l'instant : suivi désactivé |
 | Validation des téléphones | `assets/vendor/libphonenumber-max.js` | 2026-11-30 | Licence dans `assets/vendor/` |
@@ -68,6 +69,6 @@
 - 2026-11-30 : une seule charte pour tous les supports Pragma4 : site, formation Snowball, cockpit, et documents PDF / PowerPoint / Word / HTML.
 
 ## Questions ouvertes
-- Cockpit : où est son code source (dépôt GitHub, dossier local) ? Aucun dépôt « cockpit » trouvé sur le compte GitHub au 2026-11-30. Il doit recevoir les mêmes tokens (dont #117A49).
+- Cockpit (`PRAGMA4_Outil_Offre`) : ouvrir l'accès GitHub de Claude à ce dépôt, puis y appliquer la charte (DESIGN.md, garde-charte, tokens dont #117A49).
 - Formation : reporter #117A49 dans la configuration Tailwind de la source locale `formation-snowball` avant la prochaine compilation.
 - Mobile 390 px : le bandeau de langue (`.lang-banner`, `assets/script.js` + `assets/styles.css`) écrase son texte sur 5 lignes. Défaut d'origine, à corriger.
