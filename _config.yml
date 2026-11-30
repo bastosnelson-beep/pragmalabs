@@ -1,0 +1,8 @@
+# Fichiers de travail (agents, charte) exclus de la publication GitHub Pages
+exclude:
+  - DESIGN.md
+  - SOURCES.md
+  - AGENTS.md
+  - CLAUDE.md
+  - opencode.json
+  - README.md

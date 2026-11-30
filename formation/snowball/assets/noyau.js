@@ -134,7 +134,7 @@
     html += '<div class="nd-caption" style="left:110px">' + esc(t.left) + '</div>';
     html += '<div class="nd-caption" style="right:160px">' + esc(t.right) + '</div>';
     html += '<div class="nd-beam"></div>';
-    html += '<div class="nd-core">' + icon('brain', 50, '#138A52') +
+    html += '<div class="nd-core">' + icon('brain', 50, '#117A49') +
       '<div class="nd-core-name">' + esc(t.core) + '</div><div class="nd-core-sub">' + esc(t.coreSub) + '</div></div>';
     html += '<div class="nd-title"><div>' + esc(t.title) + '</div><div>' + esc(t.subtitle) + '</div></div>';
     IN_POS.forEach(function (p, i) {
@@ -144,7 +144,7 @@
     });
     OUT_POS.forEach(function (p, i) {
       html += '<div class="nd-card nd-card-out" style="left:' + p[0] + 'px;top:' + p[1] + 'px">' +
-        '<span class="nd-ico">' + icon(OUT_ICONS[i], 19, '#138A52') + '</span><b>' + esc(t.outputs[i]) + '</b></div>';
+        '<span class="nd-ico">' + icon(OUT_ICONS[i], 19, '#117A49') + '</span><b>' + esc(t.outputs[i]) + '</b></div>';
     });
     t.orbit.forEach(function (label, i) {
       html += '<div class="nd-orbit"><span class="nd-orbit-ico" style="color:' + ORBIT_COLORS[i] + '">' +

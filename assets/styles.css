@@ -17,7 +17,7 @@
   --container: 1200px;
   --nav-height: 72px;
   --ink: #14161C;
-  --accent-ink: #138A52; /* vert foncé pour le texte (lisibilité) */
+  --accent-ink: #117A49; /* vert foncé pour le texte (lisibilité) */
   --accent-soft: #E2F5EA;
 }
 
@@ -92,7 +92,7 @@ ul { list-style: none; }
   gap: 28px;
   font-size: 14px;
 }
-.nav-links a:not(.btn):hover { color: var(--accent); }
+.nav-links a:not(.btn):not(.active):hover { color: var(--accent-ink); }
 .lang-switch {
   display: flex;
   gap: 4px;
