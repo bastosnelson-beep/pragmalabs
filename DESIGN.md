@@ -12,7 +12,7 @@ colors:
   border: "#E0DDD6"
   accent: "#2BC77A"
   accent-contrast: "#14161C"
-  accent-ink: "#138A52"
+  accent-ink: "#117A49"
   accent-soft: "#E2F5EA"
   dark: "#0B0B0C"
   dark-border: "#26262A"
@@ -140,13 +140,18 @@ Cabinet de conseil en IA pour PME et ETI, ton sobre et concret. L'interface repr
 d'un site éditorial premium : beaucoup d'air, fond chaud cassé, typographie Poppins affirmée,
 un seul vert lumineux réservé à l'action. L'impression recherchée : sérieux, clair, humain, pas « startup IA » tape-à-l'œil.
 
+**Périmètre : cette charte s'applique à TOUS les supports Pragma4**, sans exception : le site pragma4.com,
+la formation Snowball, le cockpit de suivi de projet (cockpit.pragma4.com et sous-domaines clients),
+et tous les documents (PDF, présentations PowerPoint, documents Word, pages HTML, emails).
+Mêmes couleurs, même police, mêmes formes. Les déclinaisons par support sont dans la section Components.
+
 ## Colors
 
 - **bg / surface :** fond chaud cassé (#F3F2EF) et cartes légèrement plus claires. Pas de blanc pur en fond de page.
 - **primary / text :** quasi-noir bleuté (même valeur, `primary` pour les outils) pour titres et texte. **muted** pour le texte secondaire et les libellés.
 - **accent (#2BC77A) :** vert de marque, uniquement en **fond** (bouton accent, pastilles, focus). Jamais pour du texte sur fond clair : contraste insuffisant.
-- **accent-ink (#138A52) :** la version texte du vert (liens, numéros, élément de menu actif).
-  ⚠ Contraste actuel 3,9:1 sur `bg`, sous le minimum AA (4,5:1). Proposition en attente de validation : `#117A49` (4,8:1). Voir SOURCES.md.
+- **accent-ink (#117A49) :** la version texte du vert (liens, numéros, élément de menu actif, survol du menu).
+  Contraste 4,8:1 sur `bg` (AA). Ancienne valeur #138A52 abandonnée le 2026-11-30 (3,9:1).
 - **accent-soft :** fond des messages de succès et des états ouverts.
 - **dark :** fonds des visuels animés (diagramme du Noyau, ADN), avec texte et traits blancs.
 - **error-ink / error-soft :** messages d'erreur de formulaire uniquement.
@@ -191,6 +196,11 @@ Toute nouvelle page : titres, canonical, hreflang, Open Graph et `sitemap.xml` m
 - **Liens fléchés** → `link-accent`
 - **Visuels animés** → `visual-dark`, `visual-dark-frame`
 - **Séparateurs** → `divider`
+- **Documents (PDF, PPTX, DOCX)** → fond `bg` ou blanc pour l'impression, titres Poppins 700 en `text`,
+  libellés `label-eyebrow`, vert `accent` en aplat (barres, pastilles, puces) et `accent-ink` pour les textes verts.
+  Poppins intégrée ou installée ; repli : Segoe UI puis Arial. Logo : `assets/logo/` (horizontal en en-tête).
+- **Cockpit** → mêmes composants que le site (`card`, boutons, `input`, statuts) ; tableaux sur `surface`
+  avec séparateurs `divider`, aucun nouveau vert ni nouvelle police.
 
 ## Do's and Don'ts
 
