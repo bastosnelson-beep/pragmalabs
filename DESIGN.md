@@ -18,6 +18,8 @@ colors:
   dark-border: "#26262A"
   error-ink: "#A23A2C"
   error-soft: "#FBEDEA"
+  warning-ink: "#8F5600"
+  warning-soft: "#FDF3E1"
 typography:
   display:
     fontFamily: Poppins
@@ -118,6 +120,11 @@ components:
     textColor: "{colors.error-ink}"
     rounded: "{rounded.md}"
     padding: 16px 20px
+  status-warning:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning-ink}"
+    rounded: "{rounded.md}"
+    padding: 16px 20px
   visual-dark:
     backgroundColor: "{colors.dark}"
     textColor: "{colors.white}"
@@ -154,7 +161,10 @@ Mêmes couleurs, même police, mêmes formes. Les déclinaisons par support sont
   Contraste 4,8:1 sur `bg` (AA). Ancienne valeur #138A52 abandonnée le 2026-11-30 (3,9:1).
 - **accent-soft :** fond des messages de succès et des états ouverts.
 - **dark :** fonds des visuels animés (diagramme du Noyau, ADN), avec texte et traits blancs.
-- **error-ink / error-soft :** messages d'erreur de formulaire uniquement.
+- **error-ink / error-soft :** messages d'erreur, montants négatifs, risques élevés.
+- **warning-ink / warning-soft :** états « attention » (en attente, prospect, risque moyen, invitation non acceptée).
+  Ajouté le 2026-11-30 pour le cockpit. Aucun autre orange autorisé.
+- **Graphiques :** série principale `accent`, puis `text`, `muted`, `border`. Pas de couleur hors charte.
 
 ## Typography
 
@@ -171,6 +181,7 @@ Sections très aérées (hero : 112 px en haut). Ruptures responsive principales
 ## Elevation & Depth
 
 Pas d'ombres portées sur les cartes : la profondeur vient du contraste bg/surface et des bordures fines (#E0DDD6).
+Seule exception : une fenêtre modale au-dessus d'un voile sombre peut porter une ombre pour s'en détacher.
 
 ## Shapes
 
@@ -199,8 +210,10 @@ Toute nouvelle page : titres, canonical, hreflang, Open Graph et `sitemap.xml` m
 - **Documents (PDF, PPTX, DOCX)** → fond `bg` ou blanc pour l'impression, titres Poppins 700 en `text`,
   libellés `label-eyebrow`, vert `accent` en aplat (barres, pastilles, puces) et `accent-ink` pour les textes verts.
   Poppins intégrée ou installée ; repli : Segoe UI puis Arial. Logo : `assets/logo/` (horizontal en en-tête).
-- **Cockpit** → mêmes composants que le site (`card`, boutons, `input`, statuts) ; tableaux sur `surface`
-  avec séparateurs `divider`, aucun nouveau vert ni nouvelle police.
+- **Statuts** → `status-success`, `status-warning`, `status-error`
+- **Cockpit** (Next.js + Tailwind, dépôt `PRAGMA4_Outil_Offre`) → mêmes composants que le site ; tokens exposés en classes
+  Tailwind dans `src/app/globals.css` : `brand`, `brand-ink`, `brand-soft`, `ink`, `ink-2`, `muted`, `line`, `paper`,
+  `surface`, `danger*`, `warning*`, `rounded-field` (10 px), `rounded-card` (16 px). Palettes Tailwind par défaut interdites.
 
 ## Do's and Don'ts
 

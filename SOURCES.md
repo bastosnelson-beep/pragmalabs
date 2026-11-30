@@ -10,6 +10,7 @@
 |---|---|---|---|
 | Charte (tokens + règles) | `DESIGN.md` | 2026-11-30 | Fait foi. Lint : `npx @google/design.md lint DESIGN.md` |
 | Tokens CSS appliqués (site) | `assets/styles.css` (bloc `:root`) | 2026-11-30 | Doit rester identique à DESIGN.md |
+| Tokens appliqués (cockpit) | `PRAGMA4_Outil_Offre` → `src/app/globals.css` (bloc `@theme`, classes Tailwind) | 2026-11-30 | Toute modif de la charte ici doit y être reportée, ainsi que dans sa copie de DESIGN.md |
 | Tokens CSS appliqués (formation) | `formation/snowball/assets/formation.css` (bloc `:root`) | 2026-11-30 | Copie des tokens du site : toute modif à reporter ici aussi |
 | Logos | `assets/logo/` (`pragma4-logo.svg`, `-horizontal.svg`, `-icon.svg`, `-wordmark.svg`) | 2026-11-30 | Navbar : version horizontale, 54 px de haut (44 px < 420 px) |
 | Police | Poppins via Google Fonts (`<link>` dans le `<head>` de chaque page) | 2026-11-30 | Site : graisses 300 à 700 ; formation : 400 à 700 |
@@ -41,7 +42,7 @@
 | Newsletter (confirmation) | Pages de confirmation → webhook n8n `pragma4-newsletter-confirm` | 2026-11-30 | Confirmation au clic, jamais à l'ouverture du lien |
 | Nettoyage newsletter | Workflow n8n « Pragma4 - Newsletter nettoyage quotidien » | 2026-11-30 | Supprime les non confirmés après 7 jours |
 | Cockpit de suivi de projet | `https://cockpit.pragma4.com` (lien « Espace projets » de la navbar, FR / EN / PT) | 2026-11-30 | Même charte que le site et la formation, à l'identique. Prévu : HTML + modèle Excel trilingue, un sous-domaine par client, 3 groupes d'accès |
-| Cockpit : code source | GitHub `bastosnelson-beep/PRAGMA4_Outil_Offre` (dépôt séparé, privé) | 2026-11-30 | Indiqué par Nelson. Pas encore accessible à Claude : accès GitHub limité à `pragmalabs` |
+| Cockpit : code source | GitHub `bastosnelson-beep/PRAGMA4_Outil_Offre` (Next.js + Supabase, privé) | 2026-11-30 | Charte copiée dans son `DESIGN.md`, tokens dans `src/app/globals.css`, registre propre `SOURCES.md` |
 | Prise de rendez-vous | Cal.com : événements 15 min et 30 min (compte `pragma4-contact-…`) | 2026-11-30 | |
 | Mesure d'audience | `TRACK_URL` dans `assets/script.js` | 2026-11-30 | Vide pour l'instant : suivi désactivé |
 | Validation des téléphones | `assets/vendor/libphonenumber-max.js` | 2026-11-30 | Licence dans `assets/vendor/` |
@@ -68,7 +69,8 @@
 - 2026-11-30 : survol des liens du menu en `accent-ink` au lieu de `accent` (2,0:1), sauf le bouton de langue actif (pastille sombre).
 - 2026-11-30 : une seule charte pour tous les supports Pragma4 : site, formation Snowball, cockpit, et documents PDF / PowerPoint / Word / HTML.
 
+- 2026-11-30 : cockpit aligné sur la charte (PR #15 de `PRAGMA4_Outil_Offre`) ; ajout du token « attention » (`warning-ink` #8F5600 / `warning-soft` #FDF3E1) à la charte de référence.
+
 ## Questions ouvertes
-- Cockpit (`PRAGMA4_Outil_Offre`) : ouvrir l'accès GitHub de Claude à ce dépôt, puis y appliquer la charte (DESIGN.md, garde-charte, tokens dont #117A49).
 - Formation : reporter #117A49 dans la configuration Tailwind de la source locale `formation-snowball` avant la prochaine compilation.
 - Mobile 390 px : le bandeau de langue (`.lang-banner`, `assets/script.js` + `assets/styles.css`) écrase son texte sur 5 lignes. Défaut d'origine, à corriger.
