@@ -19,21 +19,20 @@ pragma4/
 
 ## Personnaliser le style
 
-Tous les codes visuels sont dans les tokens en haut de `assets/styles.css` :
+La charte qui fait foi est dans **`DESIGN.md`** (format DESIGN.md de Google). Les tokens appliqués
+sont dans le bloc `:root` de `assets/styles.css`, recopiés dans `formation/snowball/assets/formation.css` :
+toute modification se fait dans DESIGN.md puis dans ces deux fichiers.
 
-```css
-:root {
-  --bg: #FAFAFA;        /* fond */
-  --surface: #F5F5F7;   /* fond de cartes */
-  --text: #0A0A0A;      /* texte principal */
-  --muted: #6E6E73;     /* texte secondaire */
-  --border: #E5E5EA;    /* bordures */
-  --accent: #2060DF;    /* couleur d'accent */
-  --font: "Inter", ...  /* police */
-}
-```
+Vérifier la charte : `npx @google/design.md lint DESIGN.md`
 
-Change ces valeurs, tout le site suit. Les emplacements réservés aux visuels (diagramme du Noyau, miniatures news, cartes secteurs) sont des divs placeholders : remplace par tes `<img>`.
+## Travailler avec un agent (Claude Code, OpenCode)
+
+- `AGENTS.md` / `CLAUDE.md` : consignes lues automatiquement par les agents.
+- `.claude/skills/garde-charte/` : fait respecter DESIGN.md et l'ergonomie.
+- `SOURCES.md` : où se trouve la version à jour de chaque source (styles, logos, contenus, webhooks…),
+  décisions datées et questions ouvertes. L'agent le lit avant de poser une question et le met à jour.
+- `.mcp.json` (Claude Code, Windows) et `opencode.json` : serveur Playwright pour que l'agent voie le rendu.
+- Ces fichiers ne sont pas publiés (`_config.yml`).
 
 ## À remplir
 

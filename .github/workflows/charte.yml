@@ -1,0 +1,41 @@
+name: Charte (DESIGN.md)
+
+on:
+  pull_request:
+    paths:
+      - "DESIGN.md"
+      - "**/*.html"
+      - "assets/**"
+      - "formation/**/*.css"
+  push:
+    branches: [main]
+    paths:
+      - "DESIGN.md"
+
+jobs:
+  charte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Lint de la charte (tokens, références, contrastes WCAG)
+        run: npx -y @google/design.md lint DESIGN.md
+
+      - name: Pas de régression de la charte (PR uniquement)
+        if: github.event_name == 'pull_request'
+        run: |
+          if git cat-file -e origin/${{ github.base_ref }}:DESIGN.md 2>/dev/null; then
+            git show origin/${{ github.base_ref }}:DESIGN.md > /tmp/DESIGN.avant.md
+            npx -y @google/design.md diff /tmp/DESIGN.avant.md DESIGN.md
+          else
+            echo "Pas de DESIGN.md sur la branche cible, comparaison ignorée."
+          fi
+
+      - name: Anti-patterns visuels (informatif)
+        continue-on-error: true
+        run: npx -y impeccable detect index.html services.html contact.html en pt assets
